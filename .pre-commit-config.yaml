@@ -4,6 +4,9 @@ default_language_version:
 ci:
   # Dependabot updates the hooks together with uv.lock (see .github/dependabot.yml).
   autoupdate_schedule: quarterly
+  # pre-commit.ci has no network access while running hooks, but the ty hook (`uv check`)
+  # installs the project dependencies at run time.  The CI workflow runs ty instead.
+  skip: [ty]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
