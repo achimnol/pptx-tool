@@ -4,7 +4,7 @@
 # only has to make `pptx-tool` available on PATH.
 
 # --- Frontend ---------------------------------------------------------------------------------
-FROM node:24-bookworm-slim AS frontend
+FROM node:26-bookworm-slim AS frontend
 WORKDIR /src/frontend
 # packageManager in package.json pins the pnpm version for corepack.
 RUN corepack enable pnpm
