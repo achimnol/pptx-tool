@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --extra web --no-editable
 
 # --- Runtime ----------------------------------------------------------------------------------
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
