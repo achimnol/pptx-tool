@@ -42,9 +42,10 @@ jobs:
       - name: ruff check
         run: uv run ruff check --output-format=github .
       - name: ruff format
-        run: uv run ruff format --check --diff .
-      - name: mypy
-        run: uv run mypy
+        # `--diff` overrides `--output-format`, so show the diff separately on failure.
+        run: uv run ruff format --check --output-format=github . || { uv run ruff format --diff .; exit 1; }
+      - name: ty
+        run: uv run ty check --output-format=github
       - name: Check that the pre-commit hooks match uv.lock
         run: uv run pre-commit run sync-with-uv --all-files --show-diff-on-failure
 
