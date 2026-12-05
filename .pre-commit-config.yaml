@@ -18,14 +18,14 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.2
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.5
+    rev: 0.13.12
     hooks:
       - id: uv-lock
 
@@ -37,13 +37,13 @@ repos:
       - id: sync-with-uv
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         pass_filenames: false
         additional_dependencies:
           - lxml-stubs==0.5.1  # sync-with-uv
-          - pytest==9.1.1  # sync-with-uv
+          - pytest==9.2.0  # sync-with-uv
           # The optional "web" extra, to type-check pptx_tool.web
           - litestar==2.24.0  # sync-with-uv
           - uvicorn==0.53.0  # sync-with-uv
