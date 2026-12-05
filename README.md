@@ -169,7 +169,7 @@ $ uv run pytest
 ```
 
 The repository is linted and formatted with [`ruff`](https://docs.astral.sh/ruff/) and
-type-checked with [`mypy`](https://mypy-lang.org/) in strict mode.  Install the git hooks once
+type-checked with [`ty`](https://docs.astral.sh/ty/).  Install the git hooks once
 so that the same checks run before each commit:
 
 ```console
@@ -181,7 +181,7 @@ You can also run every check manually:
 ```console
 $ uv run ruff check .
 $ uv run ruff format .
-$ uv run mypy
+$ uv run ty check
 $ uv run pre-commit run --all-files
 ```
 
