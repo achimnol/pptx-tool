@@ -13,14 +13,30 @@ env:
   UV_FROZEN: "1"
 
 jobs:
+  versions:
+    name: Tool versions
+    runs-on: ubuntu-latest
+    outputs:
+      uv: ${{ steps.uv.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the uv version pinned for the uv-lock pre-commit hook
+        id: uv
+        run: |
+          version=$(grep -A1 'repo: https://github.com/astral-sh/uv-pre-commit' .pre-commit-config.yaml | sed -n 's/^ *rev: *//p')
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   lint:
     name: Lint & type-check
+    needs: versions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          version: ${{ needs.versions.outputs.uv }}
       - name: Install dependencies
         run: uv sync --all-groups --all-extras
       - name: ruff check
@@ -29,9 +45,12 @@ jobs:
         run: uv run ruff format --check --diff .
       - name: mypy
         run: uv run mypy
+      - name: Check that the pre-commit hooks match uv.lock
+        run: uv run pre-commit run sync-with-uv --all-files --show-diff-on-failure
 
   test:
     name: Test (Python ${{ matrix.python-version }}${{ matrix.cli-only && ', CLI only' || '' }})
+    needs: versions
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -47,6 +66,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          version: ${{ needs.versions.outputs.uv }}
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         run: uv sync --all-groups ${{ !matrix.cli-only && '--all-extras' || '' }}
@@ -55,6 +75,7 @@ jobs:
 
   frontend:
     name: Frontend
+    needs: versions
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -72,6 +93,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          version: ${{ needs.versions.outputs.uv }}
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Type-check
@@ -90,6 +112,7 @@ jobs:
 
   package:
     name: Package
+    needs: versions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -104,6 +127,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          version: ${{ needs.versions.outputs.uv }}
       - name: Build the frontend
         working-directory: frontend
         run: |

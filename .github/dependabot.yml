@@ -1,0 +1,43 @@
+version: 2
+
+# Python dependencies (uv.lock) and pre-commit hooks are updated together in one pull request,
+# so that the linters run by pre-commit, CI, and editors stay at the same versions.
+# The sync-with-uv pre-commit hook and the CI check enforce that the versions actually match.
+multi-ecosystem-groups:
+  python:
+    schedule:
+      interval: weekly
+
+updates:
+  - package-ecosystem: uv
+    directory: /
+    multi-ecosystem-group: python
+    patterns: ["*"]
+    # Keep the version ranges in pyproject.toml and update only the locked versions where possible.
+    versioning-strategy: increase-if-necessary
+
+  - package-ecosystem: pre-commit
+    directory: /
+    multi-ecosystem-group: python
+    patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      frontend:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
