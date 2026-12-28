@@ -16,7 +16,9 @@ COPY frontend/ ./
 RUN pnpm build
 
 # --- Python package ---------------------------------------------------------------------------
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS build
+# Use the same Python image as the runtime stage, as the venv refers to its interpreter.
+FROM python:3.15-slim-bookworm AS build
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never
