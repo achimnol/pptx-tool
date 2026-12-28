@@ -21,10 +21,10 @@ pptx-tool = "pptx_tool.__main__:main"
 [dependency-groups]
 dev = [
     "lxml-stubs>=0.5.1",
-    "mypy>=1.18",
     "pre-commit>=4.3",
     "pytest>=8.4",
     "ruff>=0.14",
+    "ty>=1.2",
 ]
 
 [build-system]
@@ -68,13 +68,19 @@ select = [
 [tool.ruff.lint.isort]
 known-first-party = ["pptx_tool"]
 
-[tool.mypy]
-python_version = "3.13"
-files = ["pptx_tool", "tests"]
-strict = true
-pretty = true
-show_error_codes = true
+[tool.ty.environment]
+python-version = "3.13"
 
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_untyped_defs = false
+[tool.ty.src]
+include = ["pptx_tool", "tests"]
+
+[tool.ty.terminal]
+# Fail on warnings such as unused suppression comments and redundant casts.
+error-on-warning = true
+
+# Let the sync-with-uv pre-commit hook pin ty-pre-commit to the ty version in uv.lock.
+[tool.sync-with-uv.repo-to-package]
+"https://github.com/astral-sh/ty-pre-commit" = "ty"
+
+[tool.sync-with-uv.repo-to-version-template]
+"https://github.com/astral-sh/ty-pre-commit" = "v${version}"

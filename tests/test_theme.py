@@ -83,7 +83,7 @@ def test_load_theme_reports_missing_objects() -> None:
 
 def test_load_theme_rejects_non_object() -> None:
     with pytest.raises(ThemeError) as exc_info:
-        load_theme([])  # type: ignore[arg-type]
+        load_theme([])  # ty: ignore[invalid-argument-type]
     assert [e.path for e in exc_info.value.errors] == [""]
 
 
