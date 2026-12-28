@@ -20,6 +20,7 @@ a theme JSON file.  Check out the `pptx_tool/themes` directory for the bundled t
 The bundled themes, with the display names shown in the web UI (major / minor fonts), are:
 
 - `freesentation` — Freesentation
+- `ibm-plex-sans` — IBM Plex Sans + IBM Plex Sans KR
 - `inter-pretendard` — Inter Display + Pretendard
 - `nanum-barun` — NanumBarunGothic
 - `nanum-square` — NanumSquare ExtraBold / NanumSquare
@@ -148,6 +149,12 @@ Install them from their official pages before opening the fixed presentations:
 - Paperlogy: https://freesentation.blog/paperlogyfont
 - Freesentation: https://freesentation.blog/freesentation
 - Nanum Fonts: https://hangeul.naver.com/font
+- IBM Plex Sans: https://fonts.google.com/specimen/IBM+Plex+Sans
+- IBM Plex Sans KR: https://fonts.google.com/specimen/IBM+Plex+Sans+KR
+
+For IBM Plex Sans, install the files in the `static` directory of the Google Fonts download.
+The builds in IBM's GitHub repository abbreviate the weight names, such as "IBM Plex Sans SmBld",
+which do not match the names written by this tool, such as "IBM Plex Sans SemiBold".
 
 The web UI lists the same links under the *Where to download the fonts?* button of the theme editor.
 

@@ -96,7 +96,9 @@ describe('App', () => {
     await waitForEditor();
     await userEvent.click(screen.getByRole('button', {name: 'Where to download the fonts?'}));
     for (const {name, href} of FONT_DOWNLOADS) {
-      const link = await screen.findByRole('link', {name: new RegExp(`^${name}`)});
+      const link = await screen.findByRole('link', {
+        name: new RegExp(`^${name}\\W+opens in new tab`),
+      });
       expect(link).toHaveAttribute('href', href);
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));

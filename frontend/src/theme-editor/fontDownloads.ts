@@ -12,4 +12,7 @@ export const FONT_DOWNLOADS: readonly FontDownload[] = [
   {name: 'Paperlogy', href: 'https://freesentation.blog/paperlogyfont'},
   {name: 'Freesentation', href: 'https://freesentation.blog/freesentation'},
   {name: 'Nanum Fonts', href: 'https://hangeul.naver.com/font'},
+  // Not IBM's GitHub repository, whose builds abbreviate the weight names (see README.md).
+  {name: 'IBM Plex Sans', href: 'https://fonts.google.com/specimen/IBM+Plex+Sans'},
+  {name: 'IBM Plex Sans KR', href: 'https://fonts.google.com/specimen/IBM+Plex+Sans+KR'},
 ];

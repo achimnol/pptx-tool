@@ -1,0 +1,21 @@
+{
+  "name": "IBM Plex Sans + IBM Plex Sans KR",
+  "majorFont": {
+    "latin": "IBM Plex Sans",
+    "hangul": "IBM Plex Sans KR",
+    "symbol": "IBM Plex Sans KR"
+  },
+  "minorFont": {
+    "latin": "IBM Plex Sans",
+    "hangul": "IBM Plex Sans KR",
+    "symbol": "IBM Plex Sans KR"
+  },
+  "monoFont": {
+    "latin": "Sarasa Term K",
+    "hangul": "Sarasa Term K"
+  },
+  "options": {
+    "bodyFirstLevelStyle": "SemiBold",
+    "titleBold": true
+  }
+}
