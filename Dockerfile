@@ -6,8 +6,8 @@
 # --- Frontend ---------------------------------------------------------------------------------
 FROM node:26-bookworm-slim AS frontend
 WORKDIR /src/frontend
-# packageManager in package.json pins the pnpm version for corepack.
-RUN corepack enable pnpm
+# packageManager in package.json pins the pnpm version for corepack, which Node.js 25+ no longer bundles.
+RUN npm install -g corepack@0.37.0 && corepack enable pnpm
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
