@@ -26,6 +26,10 @@ async function waitForEditor() {
   return await screen.findByRole('textbox', {name: /Heading · Latin/});
 }
 
+/** Whether the element is in a shown popover, as tracked by the stubs in test/setup.ts. */
+const isPopoverOpen = (element: HTMLElement | null) =>
+  element?.closest('[popover]')?.hasAttribute('data-popover-open') ?? false;
+
 describe('App', () => {
   it('fills the theme editor with the default preset', async () => {
     renderApp();
@@ -124,7 +128,10 @@ describe('App', () => {
     const input = await waitForEditor();
     await userEvent.clear(input);
     await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
-    expect(screen.getByRole('button', {name: 'Fix fonts'})).toBeDisabled();
+    expect(screen.getByRole('button', {name: 'Fix fonts'})).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('shows the upload size limit', async () => {
@@ -176,13 +183,15 @@ describe('App', () => {
     expect(JSON.parse(form.get('theme') as string)).toEqual(THEME);
     // The log opens in a bottom panel only when requested.
     const logButton = await screen.findByRole('button', {name: 'Processing log'});
-    const isLogShown = () =>
-      screen.queryByText('Current font scheme')?.closest('dialog')?.open ?? false;
+    const isLogShown = () => isPopoverOpen(screen.queryByText('Current font scheme'));
     expect(isLogShown()).toBe(false);
     await userEvent.click(logButton);
     expect(logButton).toHaveAttribute('aria-expanded', 'true');
     await waitFor(() => expect(isLogShown()).toBe(true));
-    await userEvent.click(screen.getByRole('button', {name: 'Close the processing log'}));
+    // happy-dom regards the dialog shown as a popover as hidden.
+    await userEvent.click(
+      screen.getByRole('button', {name: 'Close the processing log', hidden: true}),
+    );
     expect(logButton).toHaveAttribute('aria-expanded', 'false');
     await waitFor(() => expect(isLogShown()).toBe(false));
     // The button toggles the panel as well.
@@ -229,9 +238,7 @@ describe('App', () => {
     await userEvent.click(screen.getByRole('button', {name: 'Fix fonts'}));
     expect(await screen.findByText('Failed to fix the fonts')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', {name: 'Processing log'}));
-    await waitFor(() =>
-      expect(screen.getByText(/ValueError: boom/).closest('dialog')?.open).toBe(true),
-    );
+    await waitFor(() => expect(isPopoverOpen(screen.getByText(/ValueError: boom/))).toBe(true));
   });
 
   it('reports a server connection failure', async () => {

@@ -34,8 +34,13 @@ if (typeof globalThis.ResizeObserver === 'undefined') {
 }
 
 if (!HTMLElement.prototype.showPopover) {
-  HTMLElement.prototype.showPopover = function () {};
-  HTMLElement.prototype.hidePopover = function () {};
+  // Track the state in an attribute, as the :popover-open pseudo-class is not available.
+  HTMLElement.prototype.showPopover = function () {
+    this.setAttribute('data-popover-open', '');
+  };
+  HTMLElement.prototype.hidePopover = function () {
+    this.removeAttribute('data-popover-open');
+  };
   HTMLElement.prototype.togglePopover = function () {
     return true;
   };

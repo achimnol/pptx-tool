@@ -25,9 +25,9 @@ describe('FontThemePanel', () => {
   it('validates the name', async () => {
     renderPanel([], false);
     const download = screen.getByRole('button', {name: 'Download XML'});
-    expect(download).toBeDisabled();
+    expect(download).toHaveAttribute('aria-disabled', 'true');
     await userEvent.type(screen.getByRole('textbox', {name: /Font theme name/}), 'a/b');
-    expect(download).toBeDisabled();
+    expect(download).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('textbox', {name: /Font theme name/})).toHaveAttribute(
       'aria-invalid',
       'true',
