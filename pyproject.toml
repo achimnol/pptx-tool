@@ -5,7 +5,7 @@ description = "A command-line tool to normalize fonts and themes in PowerPoint f
 authors = [{ name = "Joongi Kim", email = "me@daybreaker.info" }]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = [
     "lxml>=5.3",
 ]
@@ -47,7 +47,7 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120
-target-version = "py313"
+target-version = "py315"
 src = ["pptx_tool", "tests"]
 preview = true
 
@@ -69,7 +69,7 @@ select = [
 known-first-party = ["pptx_tool"]
 
 [tool.ty.environment]
-python-version = "3.13"
+python-version = "3.15"
 
 [tool.ty.src]
 include = ["pptx_tool", "tests"]
