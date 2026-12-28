@@ -118,6 +118,7 @@ def test_bundled_theme_names() -> None:
     # The display names tell the major and minor fonts apart.
     assert names["paperlogy-snu-appendard"] == "Paperlogy / SNU Appendard"
     assert names["inter-pretendard"] == "Inter Display + Pretendard"
+    assert names["ibm-plex-sans"] == "IBM Plex Sans + IBM Plex Sans KR"
 
 
 def test_bundled_theme_reads_name(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
