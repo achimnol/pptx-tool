@@ -56,11 +56,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.13", "3.14"]
+        python-version: ["3.15"]
         cli-only: [false]
         include:
           # Ensure that the CLI works without the optional web dependencies.
-          - python-version: "3.13"
+          - python-version: "3.15"
             cli-only: true
     steps:
       - uses: actions/checkout@v7
