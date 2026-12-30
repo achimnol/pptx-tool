@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@astryxdesign/core':
-        specifier: 0.7.35
-        version: 0.7.35(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.7.36
+        version: 0.7.36(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@astryxdesign/theme-neutral':
-        specifier: 0.7.35
-        version: 0.7.35(@astryxdesign/core@0.7.35(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
+        specifier: 0.7.36
+        version: 0.7.36(@astryxdesign/core@0.7.36(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
       '@stylexjs/stylex':
         specifier: 0.19.2
         version: 0.19.2
@@ -101,17 +101,17 @@ packages:
     resolution: {integrity: sha512-YnVzxDxLaqL0t7Q4wfcgHZjg55Wm6y5EaO7Bhu3q9J7wq/8iw3PhsnWiOQhYekx4VexnbkgWpTT6n+QIV7kczw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@astryxdesign/core@0.7.35':
-    resolution: {integrity: sha512-rNbo8wPfyZDrLcPq3dBGffhIEma3Mqc8wFcXzbCjanSMviTFzzsC4SoA7rnaKQzFL2DCG0U5xzQT/naxLJafAQ==}
+  '@astryxdesign/core@0.7.36':
+    resolution: {integrity: sha512-RSQ+g/ZzFyLSkEUfo1NL3iRdkrSlHfwGGmyIqfOMQmMcc4njVmWiqHzRzvOk6vd/ikjOxdO8hPySgU0MPwNaaA==}
     peerDependencies:
       '@stylexjs/stylex': ^0.19.0
       react: '>=19.0.0'
       react-dom: '>=19.0.0'
 
-  '@astryxdesign/theme-neutral@0.7.35':
-    resolution: {integrity: sha512-pxtmXIOG3Mx8yru8E7566mmR4HyW2WS+Xt5Z5F+nx6elA6nCEGcHVB2V3qOO4xZUfwU1CKqmvR1TJxyHsEwKuQ==}
+  '@astryxdesign/theme-neutral@0.7.36':
+    resolution: {integrity: sha512-00YqaF7cu75EGWF0F0Xt5fCNhQul47XMcEWGXnEknV0V7TyWpiEb34MTuzamv9PWhTdFxFNaxAFcnVr+wpjxGA==}
     peerDependencies:
-      '@astryxdesign/core': 0.7.35
+      '@astryxdesign/core': 0.7.36
       react: '>=19'
 
   '@babel/code-frame@7.29.7':
@@ -1067,8 +1067,8 @@ packages:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
     engines: {node: '>=10'}
 
-  lru-cache@11.6.6:
-    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
+  lru-cache@11.6.8:
+    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -1522,7 +1522,7 @@ snapshots:
       '@csstools/css-color-parser': 4.2.8(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-tokenizer': 4.0.3
-      lru-cache: 11.6.6
+      lru-cache: 11.6.8
     optional: true
 
   '@asamuzakjp/dom-selector@9.2.4':
@@ -1530,18 +1530,18 @@ snapshots:
       bidi-js: 1.1.0
       css-tree: 3.2.1
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.6.6
+      lru-cache: 11.6.8
     optional: true
 
-  '@astryxdesign/core@0.7.35(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@astryxdesign/core@0.7.36(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@stylexjs/stylex': 0.19.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@astryxdesign/theme-neutral@0.7.35(@astryxdesign/core@0.7.35(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)':
+  '@astryxdesign/theme-neutral@0.7.36(@astryxdesign/core@0.7.36(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@astryxdesign/core': 0.7.35(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@astryxdesign/core': 0.7.36(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
     transitivePeerDependencies:
@@ -2381,7 +2381,7 @@ snapshots:
       decimal.js: 10.6.0
       html-encoding-sniffer: 7.0.0
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.6.6
+      lru-cache: 11.6.8
       parse5: 8.1.1
       saxes: 6.0.0
       tough-cookie: 6.1.1
@@ -2467,7 +2467,7 @@ snapshots:
     dependencies:
       p-locate: 5.0.0
 
-  lru-cache@11.6.6:
+  lru-cache@11.6.8:
     optional: true
 
   lru-cache@5.1.1:

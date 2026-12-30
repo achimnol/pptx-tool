@@ -15,8 +15,8 @@
     "gen:api": "openapi-typescript openapi.json -o src/api/schema.d.ts && prettier --write src/api/schema.d.ts"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.35",
-    "@astryxdesign/theme-neutral": "0.7.35",
+    "@astryxdesign/core": "0.7.36",
+    "@astryxdesign/theme-neutral": "0.7.36",
     "@stylexjs/stylex": "0.19.2",
     "openapi-fetch": "0.17.0",
     "react": "19.3.1",
